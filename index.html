@@ -130,6 +130,9 @@ header.solid{background:rgba(29,26,22,.94);backdrop-filter:blur(8px);box-shadow:
 @media(max-width:560px){.steps{grid-template-columns:1fr}}
 
 /* gallery */
+.gfil{display:flex;flex-wrap:wrap;gap:8px;margin:-6px 0 22px}
+.gfil button{font:inherit;font-weight:600;font-size:.92rem;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:inherit;cursor:pointer;transition:.2s}
+.gfil button.on,.gfil button:hover{background:var(--oak2,#8a5a2b);border-color:transparent;color:#fff}
 .gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:230px;gap:12px}
 .gal button{border:0;padding:0;border-radius:12px;overflow:hidden;cursor:zoom-in;background:#ddd}
 .gal button:nth-child(1){grid-column:span 2;grid-row:span 2}
@@ -194,15 +197,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <a href="#hero">Úvod</a>
     <button type="button" id="subBtn" aria-expanded="false">Výroba nábytku <span>⌄</span></button>
     <div class="sub" id="sub">
-      <a href="#sluzby">Kuchyne</a>
-      <a href="#sluzby">Vstavané skrine</a>
-      <a href="#sluzby">Spálne a obývačky</a>
-      <a href="#sluzby">Detské izby</a>
-      <a href="#sluzby">Výroba z dreva</a>
+      <a href="#realizacie" data-gal="kuchyne">Kuchyne</a>
+      <a href="#realizacie" data-gal="skrine">Vstavané skrine</a>
+      <a href="#realizacie" data-gal="izby">Spálne, obývačky a detské izby</a>
+      <a href="#realizacie" data-gal="drevo">Výroba z dreva</a>
     </div>
     <a href="#onas">Materiály</a>
     <a href="#postup">Postup</a>
-    <a href="#realizacie">Realizácie</a>
+    <a href="#realizacie" data-gal="vsetko">Galéria realizácií</a>
     <a href="#kontakt">Kontakt</a>
   </nav>
   <div class="foot"><a class="btn btn-oak" href="#ponuka">Cenová ponuka</a><a class="tel" href="tel:+421910790066">0910 790 066</a></div>
@@ -277,6 +279,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 <section id="realizacie" style="padding-top:0"><div class="wrap">
   <div class="head reveal"><div class="eyebrow">Realizácie</div><h2>Výber z našej práce</h2><p>Každý kus je originál – vyrobený pre konkrétny priestor a konkrétnych ľudí.</p></div>
+  <div class="gfil" id="gfil"><button data-f="vsetko">Všetko</button><button data-f="kuchyne">Kuchyne</button><button data-f="skrine">Vstavané skrine</button><button data-f="izby">Spálne a obývačky</button><button data-f="drevo">Výroba z dreva</button></div>
   <div class="gal" id="gal"></div>
   <p style="margin-top:22px"><a href="https://www.facebook.com/StolrstvoMP" target="_blank" rel="noopener" style="font-weight:700;color:var(--oak2)">Ďalšie realizácie nájdete na našom Facebooku →</a></p>
 </div></section>
@@ -341,7 +344,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <div class="lb" id="lb"><button class="x" aria-label="Zavrieť">×</button><img alt=""></div>
 
 <script>
-const foto=Array.from({length:13},(_,i)=>'gal-'+(i+1)).map(f=>'images/'+f+'.jpg');
+const FOTO=[['gal-1','kuchyne'],['gal-2','kuchyne'],['gal-4','skrine'],['gal-3','izby'],['gal-7','kuchyne'],['gal-6','skrine'],['gal-9','izby'],['gal-10','drevo'],['gal-12','kuchyne'],['gal-11','skrine'],['gal-13','izby'],['gal-8','izby'],['gal-5','skrine'],['drevo-2','drevo'],['drevo-3','drevo']].map(([f,c])=>['images/'+f+'.jpg',c]);
+let foto=FOTO.map(x=>x[0]);
 
 document.getElementById('aboutImg').style.backgroundImage=`url(images/onas.jpg)`;
 const P=k=>[1,2,3].map(i=>`images/${k}-${i}.jpg`);
@@ -353,9 +357,16 @@ const svc=[
 document.getElementById('svc').innerHTML=svc.map((s,n)=>`<a class="reveal" href="#ponuka" data-t="${s[3]}"><div class="ph" style="--o:-${n*0.75}s">${s[2].map(u=>`<i style="background-image:url('${u}')"></i>`).join('')}</div><div class="t"><h3>${s[0]}</h3><p>${s[1]}</p></div></a>`).join('');
 document.querySelectorAll('.svc a').forEach(a=>a.onclick=()=>{document.querySelector('select[name="Typ zákazky"]').value=a.dataset.t});
 const gal=document.getElementById('gal');
-gal.innerHTML=foto.map((f,i)=>`<button aria-label="Zväčšiť fotku ${i+1}"><img src="${f}" alt="Realizácia Stolárstvo MP ${i+1}" loading="lazy"></button>`).join('');
 const lb=document.getElementById('lb');
-gal.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{lb.querySelector('img').src=foto[i];lb.classList.add('on')});
+function showGal(cat){
+  foto=FOTO.filter(x=>cat==='vsetko'||x[1]===cat).map(x=>x[0]);
+  gal.innerHTML=foto.map((f,i)=>`<button aria-label="Zväčšiť fotku ${i+1}"><img src="${f}" alt="Realizácia Stolárstvo MP ${i+1}" loading="lazy"></button>`).join('');
+  gal.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{lb.querySelector('img').src=foto[i];lb.classList.add('on')});
+  document.querySelectorAll('#gfil button').forEach(b=>b.classList.toggle('on',b.dataset.f===cat));
+}
+document.querySelectorAll('#gfil button').forEach(b=>b.onclick=()=>showGal(b.dataset.f));
+document.querySelectorAll('[data-gal]').forEach(a=>a.addEventListener('click',()=>showGal(a.dataset.gal)));
+showGal('vsetko');
 lb.onclick=e=>{if(e.target!==lb.querySelector('img'))lb.classList.remove('on')};
 addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
 const hero=document.getElementById('hero');
