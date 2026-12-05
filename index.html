@@ -345,7 +345,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <div class="lb" id="lb"><button class="x" aria-label="Zavrieť">×</button><img alt=""></div>
 
 <script>
-const FOTO=[['gal-1','kuchyne'],['gal-2','kuchyne'],['gal-4','skrine'],['gal-3','izby'],['gal-7','kuchyne'],['gal-6','skrine'],['gal-9','izby'],['gal-10','drevo'],['gal-12','kuchyne'],['gal-11','skrine'],['gal-13','izby'],['gal-8','izby'],['gal-5','skrine'],['drevo-2','drevo'],['drevo-3','drevo']].map(([f,c])=>['images/'+f+'.jpg',c]);
+const KAT={'Kuchyne':'kuchyne','Vstavané skrine':'skrine','Spálne a obývačky':'izby','Výroba z dreva':'drevo'};
+let FOTO=[['gal-1','kuchyne'],['gal-2','kuchyne'],['gal-4','skrine'],['gal-3','izby'],['gal-7','kuchyne'],['gal-6','skrine'],['gal-9','izby'],['gal-10','drevo'],['gal-12','kuchyne'],['gal-11','skrine'],['gal-13','izby'],['gal-8','izby'],['gal-5','skrine'],['drevo-2','drevo'],['drevo-3','drevo']].map(([f,c])=>['images/'+f+'.jpg',c]);
 let foto=FOTO.map(x=>x[0]);
 
 document.getElementById('aboutImg').style.backgroundImage=`url(images/onas.jpg)`;
@@ -368,6 +369,7 @@ function showGal(cat){
 document.querySelectorAll('#gfil button').forEach(b=>b.onclick=()=>showGal(b.dataset.f));
 document.querySelectorAll('[data-gal]').forEach(a=>a.addEventListener('click',()=>showGal(a.dataset.gal)));
 showGal('vsetko');
+fetch('site.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{if(d.galeria&&d.galeria.length){FOTO=d.galeria.filter(x=>x.foto).map(x=>[x.foto.replace(/^\//,''),KAT[x.kategoria]||'ine']);showGal('vsetko')}}).catch(()=>{});
 lb.onclick=e=>{if(e.target!==lb.querySelector('img'))lb.classList.remove('on')};
 addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
 const hero=document.getElementById('hero');

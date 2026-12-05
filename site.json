@@ -1,0 +1,64 @@
+{
+  "galeria": [
+    {
+      "foto": "/images/gal-1.jpg",
+      "kategoria": "Kuchyne"
+    },
+    {
+      "foto": "/images/gal-2.jpg",
+      "kategoria": "Kuchyne"
+    },
+    {
+      "foto": "/images/gal-4.jpg",
+      "kategoria": "Vstavané skrine"
+    },
+    {
+      "foto": "/images/gal-3.jpg",
+      "kategoria": "Spálne a obývačky"
+    },
+    {
+      "foto": "/images/gal-7.jpg",
+      "kategoria": "Kuchyne"
+    },
+    {
+      "foto": "/images/gal-6.jpg",
+      "kategoria": "Vstavané skrine"
+    },
+    {
+      "foto": "/images/gal-9.jpg",
+      "kategoria": "Spálne a obývačky"
+    },
+    {
+      "foto": "/images/gal-10.jpg",
+      "kategoria": "Výroba z dreva"
+    },
+    {
+      "foto": "/images/gal-12.jpg",
+      "kategoria": "Kuchyne"
+    },
+    {
+      "foto": "/images/gal-11.jpg",
+      "kategoria": "Vstavané skrine"
+    },
+    {
+      "foto": "/images/gal-13.jpg",
+      "kategoria": "Spálne a obývačky"
+    },
+    {
+      "foto": "/images/gal-8.jpg",
+      "kategoria": "Spálne a obývačky"
+    },
+    {
+      "foto": "/images/gal-5.jpg",
+      "kategoria": "Vstavané skrine"
+    },
+    {
+      "foto": "/images/drevo-2.jpg",
+      "kategoria": "Výroba z dreva"
+    },
+    {
+      "foto": "/images/drevo-3.jpg",
+      "kategoria": "Výroba z dreva"
+    }
+  ]
+}

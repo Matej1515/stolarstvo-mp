@@ -1,0 +1,21 @@
+media:
+  input: images
+  output: /images
+content:
+  - name: web
+    label: Galéria realizácií
+    type: file
+    path: site.json
+    format: json
+    fields:
+      - name: galeria
+        label: Fotky v galérii (prvá je najväčšia)
+        type: object
+        list: true
+        fields:
+          - { name: foto, label: Fotka, type: image }
+          - name: kategoria
+            label: Kategória
+            type: select
+            options:
+              values: [Kuchyne, Vstavané skrine, Spálne a obývačky, Výroba z dreva]
