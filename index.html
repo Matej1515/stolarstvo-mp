@@ -61,7 +61,8 @@ header.solid{background:rgba(29,26,22,.94);backdrop-filter:blur(8px);box-shadow:
 .hero .bg{opacity:0;transform:scale(1.14);transition:none}
 .hero.play .bg{animation:bgIn 2s ease 2.1s forwards,kb 16s ease-out 2.1s forwards}
 @keyframes bgIn{to{opacity:1}}
-@keyframes kb{from{transform:scale(1.14)}to{transform:scale(1.0)}}
+@keyframes kb{from{transform:scale(1.05)}to{transform:scale(1.0)}}
+@media(min-width:1000px) and (min-aspect-ratio:4/3){.hero{background:#16130f}.hero .bg{left:auto;width:auto;aspect-ratio:4/3;background-size:cover;background-position:center;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 38%);mask-image:linear-gradient(90deg,transparent 0%,#000 38%)}.hero .bg::after{background:linear-gradient(90deg,rgba(22,19,15,.7) 0%,rgba(22,19,15,.3) 45%,rgba(22,19,15,.05) 100%),linear-gradient(180deg,rgba(20,17,14,.3) 0%,transparent 22%,transparent 75%,rgba(20,17,14,.4) 100%)}}
 .draw{position:absolute;right:3%;top:50%;width:min(58vw,820px);transform:translateY(-46%);color:#d9a46b;pointer-events:none}
 .draw path,.draw rect,.draw line,.draw circle{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
 .hero.play .draw *{animation:dr 1.6s cubic-bezier(.6,.1,.3,1) forwards;animation-delay:calc(var(--d,0) * 1s)}
