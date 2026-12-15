@@ -297,11 +297,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <li>Pôsobíme v Banskej Bystrici a okolí</li>
     </ul>
   </div>
-  <form class="reveal" action="https://formsubmit.co/stolarstvomp@gmail.com" method="POST" enctype="multipart/form-data">
-    <input type="hidden" name="_subject" value="Dopyt z webu – cenová ponuka">
-    <input type="hidden" name="_template" value="table">
-    <input type="hidden" name="_captcha" value="false">
-    <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+  <form class="reveal" id="dopyt">
     <label>Čo potrebujete vyrobiť?
       <select name="Typ zákazky" required>
         <option value="">Vyberte…</option><option>Kuchynská linka</option><option>Vstavaná skriňa</option><option>Spálňa / obývačka / detská izba</option><option>Schody</option><option>Dvere</option><option>Výrobky z masívu</option><option>Záhradný nábytok / altánok / prístrešok</option><option>Iné</option>
@@ -311,13 +307,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <label>Telefón<input name="Telefón" type="tel" required autocomplete="tel"></label>
     </div>
     <div class="row">
-      <label>E-mail<input name="email" type="email" required autocomplete="email"></label>
+      <label>E-mail (nepovinné)<input name="email" type="email" autocomplete="email"></label>
       <label>Obec / mesto<input name="Miesto montáže" placeholder="napr. Banská Bystrica"></label>
     </div>
     <label>Rozmery (aj približné)<input name="Rozmery" placeholder="napr. stena 320 × 260 cm"></label>
     <label>Popis – materiál, farby, predstava<textarea name="Popis" required></textarea></label>
-    <label>Fotky miestnosti alebo inšpirácie (nepovinné)<input type="file" name="attachment" accept="image/*"></label>
-    <button class="btn btn-oak" type="submit">Odoslať dopyt</button>
+    <button class="btn btn-oak" type="submit">Odoslať dopyt cez WhatsApp</button>
+    <p class="small">Otvorí sa WhatsApp s pripravenou správou. Fotky miestnosti alebo inšpirácie môžete pridať priamo do správy. Nemáte WhatsApp? Zavolajte na <a href="tel:+421910790066">0910 790 066</a>.</p>
     <p class="small">Odoslaním súhlasíte so spracovaním údajov za účelom vypracovania ponuky (<a href="/ochrana-osobnych-udajov/">viac</a>).</p>
   </form>
 </div></section>
@@ -387,6 +383,11 @@ d.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>set(false)));
 addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});
 const sb=document.getElementById('subBtn'),su=document.getElementById('sub');
 sb.onclick=()=>{const o=su.classList.toggle('open');sb.classList.toggle('open',o);sb.setAttribute('aria-expanded',o)};})();
+</script>
+<script>
+document.getElementById('dopyt').addEventListener('submit',function(e){e.preventDefault();var f=new FormData(this),t='Dobrý deň, mám záujem o cenovú ponuku.\n';
+[['Typ zákazky','Zákazka'],['Meno','Meno'],['Telefón','Telefón'],['email','E-mail'],['Miesto montáže','Miesto'],['Rozmery','Rozmery'],['Popis','Popis']].forEach(function(p){var v=(f.get(p[0])||'').trim();if(v)t+='\n'+p[1]+': '+v});
+window.open('https://wa.me/421910790066?text='+encodeURIComponent(t),'_blank')});
 </script>
 </body>
 </html>
