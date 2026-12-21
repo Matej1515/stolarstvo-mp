@@ -15,7 +15,7 @@
 <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"Stolárstvo MP – Martin Podrážka","url":"https://www.stolarstvomp.sk/","telephone":"+421910790066","email":"stolarstvomp@gmail.com","image":"https://www.stolarstvomp.sk/images/og.jpg","foundingDate":"2015","address":{"@type":"PostalAddress","streetAddress":"Uľanská cesta 48","postalCode":"974 01","addressLocality":"Banská Bystrica","addressCountry":"SK"},"areaServed":"Banská Bystrica a okolie","sameAs":["https://www.facebook.com/StolrstvoMP"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","@id":"https://www.stolarstvomp.sk/#firma","name":"Stolárstvo MP – Martin Podrážka","url":"https://www.stolarstvomp.sk/","telephone":"+421910790066","email":"stolarstvomp@gmail.com","image":"https://www.stolarstvomp.sk/images/og.jpg","foundingDate":"2015","address":{"@type":"PostalAddress","streetAddress":"Uľanská cesta 48","postalCode":"974 01","addressLocality":"Banská Bystrica","addressCountry":"SK"},"areaServed":"Banská Bystrica a okolie","geo":{"@type":"GeoCoordinates","latitude":48.7859001,"longitude":19.1117368},"hasMap":"https://maps.google.com/maps?cid=18111798610906814542","makesOffer":[{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Kuchyne na mieru v Banskej Bystrici", "url": "https://www.stolarstvomp.sk/kuchyne-na-mieru/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Vstavané skrine na mieru v Banskej Bystrici", "url": "https://www.stolarstvomp.sk/vstavane-skrine/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Spálne, obývačky a detské izby na mieru", "url": "https://www.stolarstvomp.sk/spalne-obyvacky-detske-izby/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Altánky, prístrešky a výrobky z masívu", "url": "https://www.stolarstvomp.sk/vyroba-z-dreva/"}}],"sameAs":["https://www.facebook.com/StolrstvoMP"]}</script>
 <style>
 :root{--ink:#1d1a16;--ink2:#2a2520;--paper:#f6f1e9;--card:#fffdf8;--muted:#6f665b;--oak:#b0773d;--oak2:#8e5c2b;--line:#e4dacb;--r:16px}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -252,7 +252,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 <section id="sluzby"><div class="wrap">
   <div class="head reveal"><div class="eyebrow">Čo vyrábame</div><h2>Od kuchyne po altánok</h2><p>Vyrábame moderný a cenovo dostupný nábytok všetkého druhu – presne podľa vašich priestorov a predstáv.</p></div>
-  <div class="svc" id="svc"></div>
+  <div class="svc" id="svc">
+    <a class="reveal" href="/kuchyne-na-mieru/"><div class="ph" style="--o:-0.0s"><i style="background-image:url('images/kuchyna-1.jpg')"></i><i style="background-image:url('images/kuchyna-2.jpg')"></i><i style="background-image:url('images/kuchyna-3.jpg')"></i></div><div class="t"><h3>Kuchyne</h3><p>Kuchynské linky na mieru – praktické, odolné a presne do vášho priestoru.</p></div></a>
+    <a class="reveal" href="/vstavane-skrine/"><div class="ph" style="--o:-0.75s"><i style="background-image:url('images/skrina-1.jpg')"></i><i style="background-image:url('images/skrina-2.jpg')"></i><i style="background-image:url('images/skrina-3.jpg')"></i></div><div class="t"><h3>Vstavané skrine</h3><p>Skrine do výklenkov, podkrovia aj predsiene. Využijeme každý centimeter.</p></div></a>
+    <a class="reveal" href="/spalne-obyvacky-detske-izby/"><div class="ph" style="--o:-1.5s"><i style="background-image:url('images/izba-1.jpg')"></i><i style="background-image:url('images/izba-2.jpg')"></i><i style="background-image:url('images/izba-3.jpg')"></i></div><div class="t"><h3>Spálne a obývačky</h3><p>Nábytok do spální, obývačiek aj detských izieb – presne podľa vašich predstáv.</p></div></a>
+    <a class="reveal" href="/vyroba-z-dreva/"><div class="ph" style="--o:-2.25s"><i style="background-image:url('images/drevo-1.jpg')"></i><i style="background-image:url('images/drevo-2.jpg')"></i><i style="background-image:url('images/drevo-3.jpg')"></i></div><div class="t"><h3>Výroba z dreva</h3><p>Prístrešky, altánky, záhradný nábytok, schody aj výrobky z masívu.</p></div></a>
+  </div>
 </div></section>
 
 <section class="about" id="onas"><div class="wrap grid">
@@ -281,7 +286,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <section id="realizacie" style="padding-top:0"><div class="wrap">
   <div class="head reveal"><div class="eyebrow">Realizácie</div><h2>Výber z našej práce</h2><p>Každý kus je originál – vyrobený pre konkrétny priestor a konkrétnych ľudí.</p></div>
   <div class="gfil" id="gfil"><button data-f="vsetko">Všetko</button><button data-f="kuchyne">Kuchyne</button><button data-f="skrine">Vstavané skrine</button><button data-f="izby">Spálne a obývačky</button><button data-f="drevo">Výroba z dreva</button></div>
-  <div class="gal" id="gal"></div>
+  <div class="gal" id="gal"><button aria-label="Zväčšiť: Moderná kuchyňa na mieru v tmavom dekore s ostrovčekom a vínovým regálom"><img src="images/gal-1.jpg" alt="Moderná kuchyňa na mieru v tmavom dekore s ostrovčekom a vínovým regálom" loading="lazy"></button><button aria-label="Zväčšiť: Kuchynský ostrovček na mieru s drevenou doskou, otvorenými policami a barovými stoličkami"><img src="images/gal-2.jpg" alt="Kuchynský ostrovček na mieru s drevenou doskou, otvorenými policami a barovými stoličkami" loading="lazy"></button><button aria-label="Zväčšiť: Biela vstavaná skriňa do predsiene s výklenkom na sedenie a dreveným obkladom"><img src="images/gal-4.jpg" alt="Biela vstavaná skriňa do predsiene s výklenkom na sedenie a dreveným obkladom" loading="lazy"></button><button aria-label="Zväčšiť: Obývacia stena na mieru s bielou skrinkou pod televízor a lamelovým obkladom"><img src="images/gal-3.jpg" alt="Obývacia stena na mieru s bielou skrinkou pod televízor a lamelovým obkladom" loading="lazy"></button><button aria-label="Zväčšiť: Tmavá kuchyňa na mieru s drevenou pracovnou doskou a indukčnou varnou doskou"><img src="images/gal-7.jpg" alt="Tmavá kuchyňa na mieru s drevenou pracovnou doskou a indukčnou varnou doskou" loading="lazy"></button><button aria-label="Zväčšiť: Predsieň na mieru s vstavanou skriňou, zrkadlom a dreveným obkladom"><img src="images/gal-6.jpg" alt="Predsieň na mieru s vstavanou skriňou, zrkadlom a dreveným obkladom" loading="lazy"></button><button aria-label="Zväčšiť: Čierna knižnica na mieru cez celú stenu s otvorenými policami"><img src="images/gal-9.jpg" alt="Čierna knižnica na mieru cez celú stenu s otvorenými policami" loading="lazy"></button><button aria-label="Zväčšiť: Drevený prístrešok so sedlovou strechou v záhrade"><img src="images/gal-10.jpg" alt="Drevený prístrešok so sedlovou strechou v záhrade" loading="lazy"></button><button aria-label="Zväčšiť: Svetlosivá rohová kuchyňa na mieru pod oknom"><img src="images/gal-12.jpg" alt="Svetlosivá rohová kuchyňa na mieru pod oknom" loading="lazy"></button><button aria-label="Zväčšiť: Vstavaná predsieňová zostava s lavicou a dreveným obkladom"><img src="images/gal-11.jpg" alt="Vstavaná predsieňová zostava s lavicou a dreveným obkladom" loading="lazy"></button><button aria-label="Zväčšiť: Obývacia stena s televízorom, lamelovým obkladom a presklenou vitrínou"><img src="images/gal-13.jpg" alt="Obývacia stena s televízorom, lamelovým obkladom a presklenou vitrínou" loading="lazy"></button><button aria-label="Zväčšiť: Spálňa na mieru s bielymi vstavanými skriňami okolo postele"><img src="images/gal-8.jpg" alt="Spálňa na mieru s bielymi vstavanými skriňami okolo postele" loading="lazy"></button><button aria-label="Zväčšiť: Biela vstavaná skriňa cez celú stenu s miestom na televízor"><img src="images/gal-5.jpg" alt="Biela vstavaná skriňa cez celú stenu s miestom na televízor" loading="lazy"></button><button aria-label="Zväčšiť: Drevený prístrešok s uzavretou časťou na náradie"><img src="images/drevo-2.jpg" alt="Drevený prístrešok s uzavretou časťou na náradie" loading="lazy"></button><button aria-label="Zväčšiť: Pohľad do dreveného prístrešku s krovom a dlažbou"><img src="images/drevo-3.jpg" alt="Pohľad do dreveného prístrešku s krovom a dlažbou" loading="lazy"></button></div>
   <p style="margin-top:22px"><a href="https://www.facebook.com/StolrstvoMP" target="_blank" rel="noopener" style="font-weight:700;color:var(--oak2)">Ďalšie realizácie nájdete na našom Facebooku →</a></p>
 </div></section>
 
@@ -334,7 +339,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 <footer><div class="wrap">
   <span>© 2026 Stolárstvo MP – Martin Podrážka, Banská Bystrica</span>
-  <span><a href="/ochrana-osobnych-udajov/">Ochrana osobných údajov</a></span>
+  <span><a href="/kuchyne-na-mieru/" style="margin-right:16px">Kuchyne</a><a href="/vstavane-skrine/" style="margin-right:16px">Vstavané skrine</a><a href="/spalne-obyvacky-detske-izby/" style="margin-right:16px">Spálne, obývačky a detské izby</a><a href="/vyroba-z-dreva/" style="margin-right:16px">Výroba z dreva</a><a href="/ochrana-osobnych-udajov/">Ochrana osobných údajov</a></span>
 </div></footer>
 
 <div class="mbar"><a class="btn btn-ghost" href="tel:+421910790066">Zavolať</a><a class="btn btn-oak" href="#ponuka">Cenová ponuka</a></div>
@@ -344,21 +349,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 const KAT={'Kuchyne':'kuchyne','Vstavané skrine':'skrine','Spálne a obývačky':'izby','Výroba z dreva':'drevo'};
 let FOTO=[['gal-1','kuchyne'],['gal-2','kuchyne'],['gal-4','skrine'],['gal-3','izby'],['gal-7','kuchyne'],['gal-6','skrine'],['gal-9','izby'],['gal-10','drevo'],['gal-12','kuchyne'],['gal-11','skrine'],['gal-13','izby'],['gal-8','izby'],['gal-5','skrine'],['drevo-2','drevo'],['drevo-3','drevo']].map(([f,c])=>['images/'+f+'.jpg',c]);
 let foto=FOTO.map(x=>x[0]);
+const ALT={"gal-1": "Moderná kuchyňa na mieru v tmavom dekore s ostrovčekom a vínovým regálom", "gal-2": "Kuchynský ostrovček na mieru s drevenou doskou, otvorenými policami a barovými stoličkami", "gal-3": "Obývacia stena na mieru s bielou skrinkou pod televízor a lamelovým obkladom", "gal-4": "Biela vstavaná skriňa do predsiene s výklenkom na sedenie a dreveným obkladom", "gal-5": "Biela vstavaná skriňa cez celú stenu s miestom na televízor", "gal-6": "Predsieň na mieru s vstavanou skriňou, zrkadlom a dreveným obkladom", "gal-7": "Tmavá kuchyňa na mieru s drevenou pracovnou doskou a indukčnou varnou doskou", "gal-8": "Spálňa na mieru s bielymi vstavanými skriňami okolo postele", "gal-9": "Čierna knižnica na mieru cez celú stenu s otvorenými policami", "gal-10": "Drevený prístrešok so sedlovou strechou v záhrade", "gal-11": "Vstavaná predsieňová zostava s lavicou a dreveným obkladom", "gal-12": "Svetlosivá rohová kuchyňa na mieru pod oknom", "gal-13": "Obývacia stena s televízorom, lamelovým obkladom a presklenou vitrínou", "drevo-2": "Drevený prístrešok s uzavretou časťou na náradie", "drevo-3": "Pohľad do dreveného prístrešku s krovom a dlažbou"};
+const alt=f=>ALT[f.split('/').pop().replace(/\.[^.]+$/,'')]||'Realizácia na mieru, Stolárstvo MP Banská Bystrica';
 
 document.getElementById('aboutImg').style.backgroundImage=`url(images/onas.jpg)`;
-const P=k=>[1,2,3].map(i=>`images/${k}-${i}.jpg`);
-const svc=[
- ['Kuchyne','Kuchynské linky na mieru – praktické, odolné a presne do vášho priestoru.',P('kuchyna'),'Kuchynská linka'],
- ['Vstavané skrine','Skrine do výklenkov, podkrovia aj predsiene. Využijeme každý centimeter.',P('skrina'),'Vstavaná skriňa'],
- ['Spálne a obývačky','Nábytok do spální, obývačiek aj detských izieb – presne podľa vašich predstáv.',P('izba'),'Spálňa / obývačka / detská izba'],
- ['Výroba z dreva','Prístrešky, altánky, záhradný nábytok, schody aj výrobky z masívu.',P('drevo'),'Výrobky z masívu']];
-document.getElementById('svc').innerHTML=svc.map((s,n)=>`<a class="reveal" href="#ponuka" data-t="${s[3]}"><div class="ph" style="--o:-${n*0.75}s">${s[2].map(u=>`<i style="background-image:url('${u}')"></i>`).join('')}</div><div class="t"><h3>${s[0]}</h3><p>${s[1]}</p></div></a>`).join('');
-document.querySelectorAll('.svc a').forEach(a=>a.onclick=()=>{document.querySelector('select[name="Typ zákazky"]').value=a.dataset.t});
 const gal=document.getElementById('gal');
 const lb=document.getElementById('lb');
 function showGal(cat){
   foto=FOTO.filter(x=>cat==='vsetko'||x[1]===cat).map(x=>x[0]);
-  gal.innerHTML=foto.map((f,i)=>`<button aria-label="Zväčšiť fotku ${i+1}"><img src="${f}" alt="Realizácia Stolárstvo MP ${i+1}" loading="lazy"></button>`).join('');
+  gal.innerHTML=foto.map((f,i)=>`<button aria-label="Zväčšiť: ${alt(f)}"><img src="${f}" alt="${alt(f)}" loading="lazy"></button>`).join('');
   gal.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{lb.querySelector('img').src=foto[i];lb.classList.add('on')});
   document.querySelectorAll('#gfil button').forEach(b=>b.classList.toggle('on',b.dataset.f===cat));
 }
@@ -385,6 +384,7 @@ const sb=document.getElementById('subBtn'),su=document.getElementById('sub');
 sb.onclick=()=>{const o=su.classList.toggle('open');sb.classList.toggle('open',o);sb.setAttribute('aria-expanded',o)};})();
 </script>
 <script>
+{const t=new URLSearchParams(location.search).get('typ'),s=document.querySelector('select[name="Typ zákazky"]');if(t&&[...s.options].some(o=>o.value===t))s.value=t}
 document.getElementById('dopyt').addEventListener('submit',function(e){e.preventDefault();var f=new FormData(this),t='Dobrý deň, mám záujem o cenovú ponuku.\n';
 [['Typ zákazky','Zákazka'],['Meno','Meno'],['Telefón','Telefón'],['email','E-mail'],['Miesto montáže','Miesto'],['Rozmery','Rozmery'],['Popis','Popis']].forEach(function(p){var v=(f.get(p[0])||'').trim();if(v)t+='\n'+p[1]+': '+v});
 window.open('https://wa.me/421910790066?text='+encodeURIComponent(t),'_blank')});
