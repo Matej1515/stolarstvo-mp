@@ -134,9 +134,11 @@ header.solid{background:rgba(29,26,22,.94);backdrop-filter:blur(8px);box-shadow:
 .gfil{display:flex;flex-wrap:wrap;gap:8px;margin:-6px 0 22px}
 .gfil button{font:inherit;font-weight:600;font-size:.92rem;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:inherit;cursor:pointer;transition:.2s}
 .gfil button.on,.gfil button:hover{background:var(--oak2,#8a5a2b);border-color:transparent;color:#fff}
-.gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:230px;gap:12px}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:230px;grid-auto-flow:dense;gap:12px}
 .gal button{border:0;padding:0;border-radius:12px;overflow:hidden;cursor:zoom-in;background:#ddd}
 .gal button:nth-child(1){grid-column:span 2;grid-row:span 2}
+.gal button.tall{grid-row:span 2}
+.gal.par button:nth-child(1){grid-column:auto;grid-row:auto}.gal.par{grid-template-columns:1fr 1fr;grid-auto-rows:clamp(240px,38vw,440px)}
 .gal img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
 .gal button:hover img{transform:scale(1.04)}
 @media(max-width:800px){.gal{grid-template-columns:1fr 1fr;grid-auto-rows:170px}}
@@ -355,9 +357,25 @@ const alt=f=>ALT[f.split('/').pop().replace(/\.[^.]+$/,'')]||'Realizácia na mie
 document.getElementById('aboutImg').style.backgroundImage=`url(images/onas.jpg)`;
 const gal=document.getElementById('gal');
 const lb=document.getElementById('lb');
+/* galéria vždy vyplní celý obdĺžnik: chýbajúce políčka doplnia vyššie fotky (najprv tie na výšku) */
+const NAVYSKU=['gal-1','gal-5','gal-7','gal-10','gal-11','drevo-1','drevo-2','drevo-3'];
+const galM=matchMedia('(max-width:800px)');
+function plne(n,c,tall){
+  const R=[],ok=(y,x,h,w)=>{if(x+w>c)return false;for(let i=0;i<h;i++)for(let j=0;j<w;j++)if((R[y+i]||[])[x+j])return false;return true};
+  for(let k=0;k<n;k++){const h=k===0||tall.includes(k)?2:1,w=k===0?2:1;
+    for(let p=0;;p++){const y=Math.floor(p/c),x=p%c;if(ok(y,x,h,w)){for(let i=0;i<h;i++){R[y+i]=R[y+i]||[];for(let j=0;j<w;j++)R[y+i][x+j]=1}break}}}
+  return R.every(q=>{for(let i=0;i<c;i++)if(!q[i])return false;return true})}
+function dorovnaj(){
+  const b=[...gal.children],n=b.length,c=galM.matches?2:4;b.forEach(e=>e.classList.remove('tall'));gal.classList.toggle('par',n<3);if(n<3)return;
+  const chyba=(c-(n+3)%c)%c,vys=k=>NAVYSKU.some(f=>foto[k].endsWith('/'+f+'.jpg'))?1:0;let best=null,bs=-1;
+  (function hladaj(od,v){if(v.length===chyba){const s=v.reduce((a,k)=>a+vys(k),0);if(s>bs&&plne(n,c,v)){bs=s;best=v}return}
+    for(let k=od;k<n;k++)hladaj(k+1,[...v,k])})(1,[]);
+  (best||[]).forEach(k=>b[k].classList.add('tall'))}
+galM.addEventListener('change',dorovnaj);
 function showGal(cat){
   foto=FOTO.filter(x=>cat==='vsetko'||x[1]===cat).map(x=>x[0]);
   gal.innerHTML=foto.map((f,i)=>`<button aria-label="Zväčšiť: ${alt(f)}"><img src="${f}" alt="${alt(f)}" loading="lazy"></button>`).join('');
+  dorovnaj();
   gal.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{lb.querySelector('img').src=foto[i];lb.classList.add('on')});
   document.querySelectorAll('#gfil button').forEach(b=>b.classList.toggle('on',b.dataset.f===cat));
 }
